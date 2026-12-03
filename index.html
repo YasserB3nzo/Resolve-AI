@@ -1,0 +1,183 @@
+<!doctype html>
+<html lang="fr-MA">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="La boutique Resolve. Découvrez notre sélection pour la maison, le sport et la tech.">
+  <title>Resolve — Les essentiels du quotidien</title>
+  <link rel="stylesheet" href="storefront.css?v=island-1">
+  <script src="catalogue.js" defer></script>
+  <script src="ringtone.js?v=1" defer></script>
+  <script src="call-audio.js?v=9" defer></script>
+  <script src="storefront.js?v=island-2" defer></script>
+</head>
+<body id="haut" class="storefront-page">
+  <a class="skip-link" href="#catalogue">Aller au catalogue</a>
+  <header class="site-header">
+    <div class="shell header-inner">
+      <a class="wordmark" href="#haut" aria-label="Resolve, accueil">Resolve<span>.</span></a>
+      <nav class="storefront-nav" aria-label="Navigation principale">
+        <a href="#catalogue" id="catalogue-nav-link">Catalogue</a>
+        <a href="historique.html">Historique</a>
+      </nav>
+      <div class="call-anchor">
+        <div class="call-island" id="call-island" data-state="idle">
+          <div class="call-signal">
+            <button class="call-expand" id="call-expand" type="button" aria-label="Afficher l’assistance" aria-expanded="false" aria-controls="call-dial" disabled>
+              <span class="call-level" aria-hidden="true"><i></i><i></i><i></i></span>
+            </button>
+            <span class="call-processing" id="call-processing" role="status" lang="en" hidden>
+              Processing <span class="call-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+            </span>
+            <span class="call-dial" id="call-dial">
+              <img class="call-dial-avatar" src="assets/resolve-ai-avatar.webp" alt="" width="80" height="80">
+              <span class="call-dial-id">
+                <small>Assistance</small>
+                <strong>Resolve AI</strong>
+              </span>
+              <button class="call-icon-button call-icon-answer call-dial-button" id="call-dial-button" type="button" aria-label="Appeler Resolve AI" title="Appeler Resolve AI">
+                <span class="call-handset" aria-hidden="true"></span>
+              </button>
+            </span>
+          </div>
+          <section class="call-content" id="call-content" aria-labelledby="call-title" tabindex="-1" hidden>
+            <div class="call-heading">
+              <span class="call-avatar" aria-hidden="true">R.</span>
+              <h2 id="call-title"></h2>
+            </div>
+            <div class="call-actions call-incoming-actions" id="call-incoming" hidden>
+              <button class="call-icon-button call-icon-decline" id="call-decline" type="button" aria-label="Refuser" title="Refuser">
+                <span class="call-handset" aria-hidden="true"></span>
+              </button>
+              <button class="call-icon-button call-icon-answer" id="call-answer" type="button" aria-label="Décrocher" title="Décrocher">
+                <span class="call-handset" aria-hidden="true"></span>
+              </button>
+            </div>
+            <p class="call-feedback" id="incoming-call-feedback" role="alert"></p>
+            <a class="call-order" id="call-order" href="historique.html"></a>
+          </section>
+        </div>
+      </div>
+      <div class="header-actions">
+        <button class="cart-trigger" id="cart-trigger" type="button" aria-haspopup="dialog">
+          <span class="bag-icon" aria-hidden="true"></span>
+          <span>Panier</span>
+          <span class="cart-count" id="cart-count">0</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="shell">
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="hero-copy">
+        <h1 id="hero-title">Les essentiels<br>du quotidien.</h1>
+        <p>Pour la maison, vos entraînements et vos journées de travail.</p>
+        <a class="button button-light" href="#catalogue">Découvrir le catalogue <span aria-hidden="true">↘</span></a>
+      </div>
+      <figure class="hero-media">
+        <img src="assets/casque-edito.webp" alt="Casque sans fil noir posé sur un socle en bois" width="1350" height="900" fetchpriority="high">
+        <figcaption>Casque sans fil</figcaption>
+      </figure>
+    </section>
+
+    <section class="catalogue" id="catalogue" aria-labelledby="catalogue-title">
+      <div class="catalogue-heading">
+        <h2 id="catalogue-title" tabindex="-1">Le catalogue</h2>
+        <p id="product-count" role="status"></p>
+      </div>
+      <div class="filters" role="group" aria-label="Filtrer les produits">
+        <button type="button" data-category="all" aria-pressed="true">Tout</button>
+        <button type="button" data-category="tech" aria-pressed="false">Tech</button>
+        <button type="button" data-category="home" aria-pressed="false">Maison</button>
+        <button type="button" data-category="sport" aria-pressed="false">Sport</button>
+        <button type="button" data-category="accessories" aria-pressed="false">Accessoires</button>
+      </div>
+      <noscript>Activez JavaScript pour afficher le catalogue et utiliser le panier.</noscript>
+      <ul class="product-grid" id="product-grid"></ul>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="shell footer-inner">
+      <a class="wordmark" href="#haut" aria-label="Resolve, haut de page">Resolve<span>.</span></a>
+      <p>Boutique de démonstration</p>
+      <a href="#haut" class="back-to-top">Haut de page <span aria-hidden="true">↑</span></a>
+    </div>
+  </footer>
+
+  <dialog class="cart" id="cart" aria-labelledby="cart-title">
+    <div class="cart-header">
+      <h2 id="cart-title" tabindex="-1">Votre panier</h2>
+      <form method="dialog">
+        <button type="submit" class="icon-button close-cart" aria-label="Fermer le panier">×</button>
+      </form>
+    </div>
+    <a class="cart-history-link" href="historique.html">Historique des commandes <span aria-hidden="true">↗</span></a>
+    <div class="cart-body" id="cart-body">
+      <div class="cart-empty" id="cart-empty">
+        <p>Votre panier est vide.</p>
+        <form method="dialog"><button class="button button-dark">Voir le catalogue <span aria-hidden="true">↗</span></button></form>
+      </div>
+      <ul class="cart-items" id="cart-items" aria-label="Articles du panier"></ul>
+    </div>
+    <form class="cart-checkout" id="checkout" hidden>
+      <p class="cart-total"><span>Total</span><strong id="cart-total"></strong></p>
+      <fieldset class="checkout-fields" id="checkout-fields">
+        <label for="customer-name">Votre nom</label>
+        <input type="text" id="customer-name" name="name" required autocomplete="name" maxlength="100" data-required="Saisissez votre nom.">
+        <label for="customer-address">Adresse de livraison</label>
+        <textarea id="customer-address" name="address" rows="2" required autocomplete="street-address" maxlength="300" data-required="Saisissez votre adresse de livraison."></textarea>
+        <label for="customer-phone">Téléphone</label>
+        <input type="tel" id="customer-phone" name="phone" required autocomplete="tel" maxlength="40" data-required="Saisissez votre numéro de téléphone.">
+      </fieldset>
+      <p class="checkout-feedback" id="checkout-feedback" role="alert"></p>
+      <button class="button button-dark" id="submit-order" type="submit">Passer la commande <span aria-hidden="true">→</span></button>
+    </form>
+  </dialog>
+
+  <dialog class="active-call" id="active-call" aria-labelledby="active-call-title" aria-describedby="active-call-status">
+    <div class="active-call-screen">
+      <span class="active-call-speaker" aria-hidden="true"></span>
+      <img class="active-call-avatar" src="assets/resolve-ai-avatar.webp" alt="" width="320" height="320">
+      <h2 id="active-call-title" tabindex="-1">Resolve AI</h2>
+      <p class="active-call-status" id="active-call-status">Appel en cours</p>
+      <div class="call-waveform" aria-hidden="true">
+        <span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span>
+      </div>
+      <p class="call-transcript" id="call-transcript" role="status" hidden></p>
+      <button class="call-button call-audio-retry" id="call-audio-retry" type="button" hidden>Réessayer le micro</button>
+      <button class="active-call-hangup" id="call-hangup" type="button">
+        <span class="call-icon-button call-icon-decline" aria-hidden="true"><span class="call-handset"></span></span>
+        Raccrocher
+      </button>
+      <p class="call-feedback" id="active-call-feedback" role="alert"></p>
+      <a class="call-order" id="active-call-order" href="historique.html"></a>
+    </div>
+  </dialog>
+
+  <template id="product-template">
+    <li class="product">
+      <div class="product-media"><img src="" alt="" width="358" height="358" loading="lazy"></div>
+      <div class="product-info">
+        <div><h3></h3><p class="product-price"></p></div>
+        <button class="icon-button add-button" type="button">+</button>
+      </div>
+    </li>
+  </template>
+  <template id="cart-item-template">
+    <li class="cart-item">
+      <img src="" alt="" width="64" height="64">
+      <div>
+        <h3></h3>
+        <div class="quantity">
+          <button type="button" data-change="-1">−</button>
+          <span></span>
+          <button type="button" data-change="1">+</button>
+        </div>
+      </div>
+      <strong></strong>
+    </li>
+  </template>
+</body>
+</html>

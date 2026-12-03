@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="fr-MA">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Historique des commandes — Resolve</title>
+  <link rel="stylesheet" href="storefront.css?v=call-history-2">
+  <script src="historique.js?v=call-history-1" defer></script>
+</head>
+<body id="haut" class="history-page">
+  <a class="skip-link" href="#historique">Aller à l’historique</a>
+  <header class="site-header">
+    <div class="shell header-inner">
+      <a class="wordmark" href="./" aria-label="Resolve, accueil">Resolve<span>.</span></a>
+      <nav aria-label="Navigation principale">
+        <a href="./#catalogue">Catalogue</a>
+        <a href="historique.html" aria-current="page">Historique</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="shell history" id="historique">
+    <header class="history-heading">
+      <h1 id="history-title" tabindex="-1">Historique des commandes</h1>
+      <p>Retrouvez les commandes passées depuis ce navigateur.</p>
+    </header>
+    <p class="history-message" id="history-message" role="status">Chargement des commandes…</p>
+    <button class="button button-dark" id="history-retry" type="button" hidden>Réessayer</button>
+    <a class="button button-dark" id="history-shop" href="./#catalogue" hidden>Voir le catalogue <span aria-hidden="true">↗</span></a>
+    <ul class="history-list" id="history-list" aria-label="Commandes"></ul>
+    <noscript>Activez JavaScript pour consulter vos commandes.</noscript>
+  </main>
+
+  <footer class="site-footer">
+    <div class="shell footer-inner">
+      <a class="wordmark" href="./" aria-label="Resolve, accueil">Resolve<span>.</span></a>
+      <p>Boutique de démonstration</p>
+      <a href="#haut" class="back-to-top">Haut de page <span aria-hidden="true">↑</span></a>
+    </div>
+  </footer>
+
+  <template id="order-template">
+    <li class="history-order">
+      <article>
+        <header class="order-header">
+          <div>
+            <h2 tabindex="-1"></h2>
+            <time></time>
+          </div>
+          <div class="order-header-actions">
+            <p class="order-status"></p>
+            <button class="order-delete" type="button" title="Supprimer la commande" hidden>
+              <span class="order-delete-icon" aria-hidden="true"></span>
+            </button>
+          </div>
+        </header>
+        <div class="order-details">
+          <dl class="order-contact">
+            <div><dt>Nom</dt><dd data-field="name"></dd></div>
+            <div><dt>Téléphone</dt><dd data-field="phone"></dd></div>
+            <div><dt>Adresse de livraison</dt><dd data-field="address"></dd></div>
+          </dl>
+          <div>
+            <h3>Articles</h3>
+            <ul class="order-items"></ul>
+            <p class="order-total"><span>Total</span><strong></strong></p>
+          </div>
+        </div>
+      </article>
+    </li>
+  </template>
+</body>
+</html>

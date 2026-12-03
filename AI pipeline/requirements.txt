@@ -1,0 +1,10 @@
+fastapi>=0.115,<1
+uvicorn[standard]>=0.34,<1
+faster-whisper==1.2.1
+fastembed>=0.6,<1
+piper-tts>=1.3,<2
+python-dotenv>=1,<2
+numpy>=1.26,<3
+# Speech detection. Install with --no-deps: only the bundled ONNX model is used,
+# and the package's torch dependency is not needed.
+silero-vad>=6,<7
